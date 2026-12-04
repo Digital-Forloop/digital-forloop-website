@@ -298,9 +298,15 @@ const RECAPTCHA_SITEKEY = '6LdzZj8uAAAAAG3SHw7tKXIMxT-cN44uo4AOwNpq';
     border: 0;
   }
 
+  /* reCAPTCHA's iframe is a fixed 304px; Brevo's sib-styles only scales it
+     at <=375px, so scale it ourselves across the whole phone range. */
   @media (max-width: 480px) {
     .newsletter {
-      padding: 1.25rem;
+      padding: 1rem;
+    }
+    .newsletter :global(.g-recaptcha) {
+      transform: scale(0.85);
+      transform-origin: 0 0;
     }
     .newsletter :global(.nl-row) {
       flex-direction: column;
@@ -309,6 +315,14 @@ const RECAPTCHA_SITEKEY = '6LdzZj8uAAAAAG3SHw7tKXIMxT-cN44uo4AOwNpq';
     .newsletter :global(.sib-form-block__button) {
       width: 100%;
       justify-content: center;
+    }
+  }
+  @media (max-width: 370px) {
+    .newsletter {
+      padding: 0.75rem;
+    }
+    .newsletter :global(.g-recaptcha) {
+      transform: scale(0.7);
     }
   }
 </style>
