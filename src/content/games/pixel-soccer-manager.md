@@ -24,12 +24,8 @@ screenshots:
   - "/games/pixel-soccer-manager/kits.png"
   - "/games/pixel-soccer-manager/player-editor.png"
   - "/games/pixel-soccer-manager/players.png"
-# Placeholder URLs — only shown locally (npm run dev) while storeLinksPreview is true.
-# When the real listings exist: replace the URLs and delete the storeLinksPreview line.
-storeLinksPreview: true
 storeLinks:
-  appStore: "https://google.com"
-  playStore: "https://google.com"
+  playStore: "https://play.google.com/store/apps/details?id=com.DigitalForloop.PixelSoccerManager"
 # releaseDate: YYYY-MM-DD  (fact sheet shows "TBC" while unset)
 status: "soon"
 platform: "iOS & Android"
