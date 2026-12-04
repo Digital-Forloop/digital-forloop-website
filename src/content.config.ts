@@ -22,6 +22,8 @@ const games = defineCollection({
     status: z.enum(['live', 'soon', 'dev', 'archived']).optional(),
     platform: z.string().optional(),
     chips: z.array(z.string()).optional(),
+    // true = show the Brevo newsletter signup in the Community section
+    newsletter: z.boolean().optional(),
   }),
 });
 

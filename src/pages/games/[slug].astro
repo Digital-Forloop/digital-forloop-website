@@ -5,6 +5,7 @@ import StoreButtons from '../../components/StoreButtons.astro';
 import SocialButtons from '../../components/SocialButtons.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -56,6 +57,7 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
         vote on upcoming features, report bugs, and be part of shaping the game's future.
       </p>
       <SocialButtons />
+      {game.data.newsletter && <NewsletterSignup />}
     </section>
 
     <section class="content-section">

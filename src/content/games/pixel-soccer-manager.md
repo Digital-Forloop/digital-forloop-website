@@ -29,6 +29,7 @@ storeLinks:
 # releaseDate: YYYY-MM-DD  (fact sheet shows "TBC" while unset)
 status: "soon"
 platform: "iOS & Android"
+newsletter: true
 ---
 
 ## Features
