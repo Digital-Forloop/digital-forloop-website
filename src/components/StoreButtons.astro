@@ -21,6 +21,11 @@ const { appStore, playStore } = Astro.props;
       <Image src={googlePlayBadge} alt="Get it on Google Play" class="store-badge google-play-badge" height={71} />
     </a>
   )}
+  {!appStore && playStore && (
+    <span class="store-badge-disabled" title="Coming soon to the App Store">
+      <Image src={appStoreBadge} alt="App Store — coming soon" class="store-badge app-store-badge" height={48} />
+    </span>
+  )}
 </div>
 
 <style>
@@ -37,6 +42,12 @@ const { appStore, playStore } = Astro.props;
   }
   .store-badge-link:hover { opacity: 0.85; }
   .store-badge { display: block; }
+  .store-badge-disabled {
+    display: inline-block;
+    filter: grayscale(1);
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
   .app-store-badge { height: 48px; width: auto; }
   .google-play-badge { height: 71px; width: auto; }
 </style>
