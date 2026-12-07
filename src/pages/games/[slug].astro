@@ -6,6 +6,7 @@ import SocialButtons from '../../components/SocialButtons.astro';
 import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import AIDisclosure from '../../components/AIDisclosure.astro';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -41,6 +42,14 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
       <p class="description">{game.data.description}</p>
       <Content />
     </section>
+
+    {game.data.aiDisclosure && (
+      <section class="content-section">
+        <h2>AI Disclosure</h2>
+        <p>How {game.data.title} was made, and where AI played a part.</p>
+        <AIDisclosure items={game.data.aiDisclosure} />
+      </section>
+    )}
 
     <section class="content-section">
       <h2>Screenshots</h2>

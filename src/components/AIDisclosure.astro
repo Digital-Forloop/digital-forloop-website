@@ -1,0 +1,80 @@
+---
+interface Item {
+  area: string;
+  human: number; // percent made by humans; the rest is AI-assisted
+}
+
+interface Props {
+  items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="ai-disclosure">
+  {items.map(({ area, human }) => {
+    const ai = 100 - human;
+    return (
+      <li class="ai-card">
+        <h3 class="ai-area">{area}</h3>
+        <p class="ai-split">
+          <span class="ai-human">{human}% human</span>
+          {ai > 0 && <span class="ai-ai">{ai}% AI</span>}
+        </p>
+        <div
+          class="ai-bar"
+          role="img"
+          aria-label={ai > 0 ? `${human}% human, ${ai}% AI` : `${human}% human`}
+        >
+          <span class="ai-bar-human" style={`width: ${human}%`}></span>
+          {ai > 0 && <span class="ai-bar-ai" style={`width: ${ai}%`}></span>}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .ai-disclosure {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 840px;
+  }
+  .ai-card {
+    padding: 1.25rem 1.5rem;
+    background: var(--df-surface-2);
+    border: 1px solid var(--df-rule);
+    border-radius: var(--df-radius-lg);
+  }
+  .ai-area {
+    font-size: var(--df-text-md);
+    font-weight: 600;
+    letter-spacing: var(--df-tracking-tight);
+    color: var(--df-navy);
+    margin: 0 0 0.35rem;
+  }
+  .ai-split {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--df-mono);
+    font-size: var(--df-text-sm);
+    letter-spacing: var(--df-tracking-mono);
+    margin: 0 0 0.75rem;
+  }
+  .ai-human { color: var(--df-navy); font-weight: 600; }
+  .ai-ai { color: var(--df-text-muted); }
+  .ai-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--df-rule);
+  }
+  .ai-bar-human { background: var(--df-navy); }
+  .ai-bar-ai { background: var(--df-teal); }
+</style>

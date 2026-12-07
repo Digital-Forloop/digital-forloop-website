@@ -24,6 +24,11 @@ const games = defineCollection({
     chips: z.array(z.string()).optional(),
     // true = show the Brevo newsletter signup in the Community section
     newsletter: z.boolean().optional(),
+    // AI disclosure: share of each area made by humans (rest is AI); shown after Features
+    aiDisclosure: z.array(z.object({
+      area: z.string(),
+      human: z.number().min(0).max(100),
+    })).optional(),
   }),
 });
 

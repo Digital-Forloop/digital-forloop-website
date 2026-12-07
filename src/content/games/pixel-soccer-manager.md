@@ -30,6 +30,13 @@ storeLinks:
 status: "soon"
 platform: "iOS & Android"
 newsletter: true
+aiDisclosure:
+  - area: "Artwork"
+    human: 100
+  - area: "UI/UX Design"
+    human: 100
+  - area: "Development"
+    human: 80
 ---
 
 ## Features
