@@ -86,7 +86,7 @@ function readme(game: CollectionEntry<'games'>) {
     `  You may use these assets in coverage of ${game.data.title}, including`,
     '  articles, reviews, videos and streams. Please do not alter the logos.',
     '',
-    `Questions, review codes or interviews: ${PRESS_EMAIL}`,
+    `Questions or review codes: ${PRESS_EMAIL}`,
     '',
   ].join('\n');
 }
