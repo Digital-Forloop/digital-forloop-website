@@ -30,12 +30,60 @@ status: "soon"
 platform: "iOS & Android"
 newsletter: true
 aiDisclosure:
-  - area: "Artwork"
-    human: 100
-  - area: "UI/UX Design"
-    human: 100
-  - area: "Development"
-    human: 80
+  items:
+    - area: "Artwork"
+      human: 100
+    - area: "UI/UX Design"
+      human: 100
+    - area: "Development"
+      human: 80
+  timeline:
+    heading: "Human-made roots, since 2015"
+    intro: "Pixel Soccer Manager is the successor to Pixel Soccer, a game we started in 2015, years before today's generative AI tools existed."
+    tracks:
+      - name: "Pixel Soccer"
+        note: "From 2015"
+        openEnd: true
+        phases:
+          - label: "100% human-made, from 2015"
+            from: "2015-01"
+            to: "2017-03"
+      - name: "Pixel Soccer Manager"
+        note: "From 2022, with Claude since July 2026"
+        phases:
+          - label: "100% human-made, 2022 to June 2026"
+            from: "2022-01"
+            to: "2026-07"
+          - label: "Some coding tasks done by Claude, from July 2026"
+            from: "2026-07"
+            ai: true
+    entries:
+      - date: "2015"
+        title: "Pixel Soccer begins"
+        text: "We started the original game as Super Rock Games. It was 100% human-made."
+        credit:
+          text: "The original pixel artwork was created by Matheus Toscano of"
+          label: "8bit-football.com"
+          url: "https://8bit-football.com"
+        links:
+          - label: "Kickstarter"
+            url: "https://www.kickstarter.com/projects/305787134/pixel-soccer"
+          - label: "Steam"
+            url: "https://store.steampowered.com/app/347700/Pixel_Soccer/"
+          - label: "Instagram"
+            url: "https://www.instagram.com/superrockgames/"
+      - date: "2017"
+        title: "Pixel Soccer in development"
+        text: "Our February 2017 build video covers faster drawing code, a kit editor and a major code refactor."
+        links:
+          - label: "Watch on YouTube"
+            url: "https://www.youtube.com/watch?v=FrVmxNFaSgo"
+      - date: "2022"
+        title: "Pixel Soccer Manager begins"
+        text: "Development starts with a 100% human team of artists and programmers, contracted through Upwork."
+      - date: "July 2026"
+        title: "Claude takes on some coding tasks"
+        text: "Some coding tasks, such as development tools and CI/CD, are now done by Claude, Anthropic's AI model. Artwork and UI/UX design remain 100% human."
 ---
 
 ## Features

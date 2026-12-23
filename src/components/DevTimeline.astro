@@ -1,0 +1,182 @@
+---
+interface Phase {
+  label: string;
+  from: string; // YYYY-MM
+  to?: string; // YYYY-MM; omit = still going (runs to the build date)
+  ai?: boolean;
+}
+
+interface Track {
+  name: string;
+  note: string;
+  openEnd?: boolean; // fade the bar out: work carried on past the last dated evidence
+  phases: Phase[];
+}
+
+interface Entry {
+  date: string;
+  title: string;
+  text: string;
+  credit?: { text: string; label: string; url: string };
+  links?: { label: string; url: string }[];
+}
+
+interface Props {
+  tracks: Track[];
+  entries: Entry[];
+}
+
+const { tracks, entries } = Astro.props;
+
+const toYear = (ym: string) => {
+  const [y, m] = ym.split('-').map(Number);
+  return y + (m - 1) / 12;
+};
+const today = new Date();
+const now = today.getUTCFullYear() + (today.getUTCMonth() + 1) / 12;
+const phases = tracks.flatMap((t) => t.phases);
+const first = Math.floor(Math.min(...phases.map((p) => toYear(p.from))));
+const last = Math.ceil(Math.max(...phases.map((p) => (p.to ? toYear(p.to) : now))));
+const years = Array.from({ length: last - first }, (_, i) => first + i);
+const pct = (year: number) => ((year - first) / (last - first)) * 100;
+---
+
+<div class="dt-chart" style={`--years: ${years.length}`}>
+  <p class="dt-legend">
+    <span><i class="dt-key"></i>Human-made</span>
+    <span><i class="dt-key dt-ai"></i>With AI assistance</span>
+  </p>
+  <div class="dt-plot">
+    {tracks.map((track) => (
+      <div class="dt-track">
+        <p class="dt-label"><strong>{track.name}</strong><span>{track.note}</span></p>
+        <div class="dt-row">
+          {track.phases.map((p) => {
+            const start = pct(toYear(p.from));
+            const end = pct(p.to ? toYear(p.to) : now);
+            return (
+              <span
+                class:list={['dt-bar', p.ai && 'dt-ai', track.openEnd && 'dt-open']}
+                style={`left: ${start}%; width: calc(${end - start}% - 2px)`}
+                role="img"
+                aria-label={`${track.name}: ${p.label}`}
+                title={p.label}
+              ></span>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+    <div class="dt-axis" aria-hidden="true">
+      {years.map((y) => <span>{y}</span>)}
+    </div>
+  </div>
+</div>
+
+<ol class="dt-entries">
+  {entries.map((e) => (
+    <li>
+      <p class="dt-date">{e.date}</p>
+      <div>
+        <h4>{e.title}</h4>
+        <p>{e.text}</p>
+        {e.credit && (
+          <p>
+            {e.credit.text}{' '}
+            <a href={e.credit.url} target="_blank" rel="noopener noreferrer">{e.credit.label}</a>.
+          </p>
+        )}
+        {e.links && (
+          <p class="dt-links">
+            {e.links.map((l) => (
+              <a href={l.url} target="_blank" rel="noopener noreferrer">{l.label}</a>
+            ))}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .dt-chart { max-width: 840px; margin: 0 0 2rem; }
+  .dt-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: var(--df-text-sm) !important;
+  }
+  .dt-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .dt-key { width: 12px; height: 12px; border-radius: 3px; background: var(--df-navy); }
+  .dt-plot {
+    padding-top: 0.5rem;
+    /* one hairline at the start of each year */
+    background: repeating-linear-gradient(
+      to right,
+      var(--df-rule) 0 1px,
+      transparent 1px calc(100% / var(--years))
+    );
+  }
+  .dt-track { margin-bottom: 1.25rem; }
+  .dt-label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    max-width: none !important;
+    margin: 0 0 0.35rem !important;
+    font-size: var(--df-text-sm) !important;
+  }
+  .dt-label strong, .dt-label span { background: var(--df-surface); padding-right: 0.35rem; }
+  .dt-row { position: relative; height: 20px; }
+  .dt-bar {
+    position: absolute;
+    inset-block: 0;
+    background: var(--df-navy);
+    border-radius: 4px;
+  }
+  .dt-ai { background: var(--df-teal); }
+  .dt-open {
+    border-radius: 4px 0 0 4px;
+    -webkit-mask-image: linear-gradient(to right, #000 65%, transparent);
+    mask-image: linear-gradient(to right, #000 65%, transparent);
+  }
+  .dt-axis {
+    display: grid;
+    grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+    border-top: 1px solid var(--df-rule);
+    padding-top: 0.35rem;
+    background: var(--df-surface);
+    font-family: var(--df-mono);
+    font-size: var(--df-text-xs);
+    color: var(--df-text-muted);
+  }
+  .dt-entries { list-style: none; margin: 0; padding: 0; max-width: 840px; }
+  .dt-entries li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--df-rule);
+  }
+  .dt-entries .dt-date {
+    font-family: var(--df-mono);
+    font-weight: 600;
+    color: var(--df-navy);
+  }
+  .dt-entries h4 {
+    font-size: var(--df-text-base);
+    font-weight: 600;
+    color: var(--df-navy);
+    margin: 0 0 0.35rem;
+    line-height: 1.65;
+  }
+  .dt-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .dt-entries p:last-child { margin-bottom: 0; }
+  @media (max-width: 560px) {
+    .dt-axis span:nth-child(even) { visibility: hidden; }
+    .dt-entries li { grid-template-columns: 1fr; }
+    .dt-entries .dt-date { margin-bottom: 0.15rem; }
+  }
+</style>

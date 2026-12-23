@@ -24,11 +24,36 @@ const games = defineCollection({
     chips: z.array(z.string()).optional(),
     // true = show the Brevo newsletter signup in the Community section
     newsletter: z.boolean().optional(),
-    // AI disclosure: share of each area made by humans (rest is AI); shown after Features
-    aiDisclosure: z.array(z.object({
-      area: z.string(),
-      human: z.number().min(0).max(100),
-    })).optional(),
+    // AI disclosure: share of each area made by humans (rest is AI); shown at the bottom of the page
+    aiDisclosure: z.object({
+      items: z.array(z.object({
+        area: z.string(),
+        human: z.number().min(0).max(100),
+      })),
+      // development history: chart bars (tracks) and the year-by-year list (entries)
+      timeline: z.object({
+        heading: z.string(),
+        intro: z.string(),
+        tracks: z.array(z.object({
+          name: z.string(),
+          note: z.string(),
+          openEnd: z.boolean().optional(),
+          phases: z.array(z.object({
+            label: z.string(),
+            from: z.string().regex(/^\d{4}-\d{2}$/),
+            to: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+            ai: z.boolean().optional(),
+          })),
+        })),
+        entries: z.array(z.object({
+          date: z.string(),
+          title: z.string(),
+          text: z.string(),
+          credit: z.object({ text: z.string(), label: z.string(), url: z.string().url() }).optional(),
+          links: z.array(z.object({ label: z.string(), url: z.string().url() })).optional(),
+        })),
+      }).optional(),
+    }).optional(),
   }),
 });
 

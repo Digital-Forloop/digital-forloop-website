@@ -1,22 +1,36 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import DevTimeline from './DevTimeline.astro';
+
 interface Item {
   area: string;
   human: number; // percent made by humans; the rest is AI-assisted
 }
 
 interface Props {
+  title: string;
   items: Item[];
+  timeline?: ComponentProps<typeof DevTimeline> & { heading: string; intro: string };
 }
 
-const { items } = Astro.props;
+const { title, items, timeline } = Astro.props;
 ---
 
+{timeline && (
+  <>
+    <h3 class="ai-heading">{timeline.heading}</h3>
+    <p>{timeline.intro}</p>
+    <DevTimeline tracks={timeline.tracks} entries={timeline.entries} />
+  </>
+)}
+
+<h3 class="ai-heading">How {title} is made today</h3>
 <ul class="ai-disclosure">
   {items.map(({ area, human }) => {
     const ai = 100 - human;
     return (
       <li class="ai-card">
-        <h3 class="ai-area">{area}</h3>
+        <h4 class="ai-area">{area}</h4>
         <p class="ai-split">
           <span class="ai-human">{human}% human</span>
           {ai > 0 && <span class="ai-ai">{ai}% AI</span>}
@@ -35,9 +49,17 @@ const { items } = Astro.props;
 </ul>
 
 <style>
+  .ai-heading {
+    font-size: var(--df-text-md);
+    font-weight: 600;
+    letter-spacing: var(--df-tracking-tight);
+    color: var(--df-navy);
+    margin: 2rem 0 0.75rem;
+  }
+  .ai-heading:first-of-type { margin-top: 0; }
   .ai-disclosure {
     list-style: none;
-    padding: 0;
+    padding: 0 !important; /* beat the page's .content-section ul indent */
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));

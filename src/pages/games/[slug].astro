@@ -43,14 +43,6 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
       <Content />
     </section>
 
-    {game.data.aiDisclosure && (
-      <section class="content-section">
-        <h2>AI Disclosure</h2>
-        <p>How {game.data.title} was made, and where AI played a part.</p>
-        <AIDisclosure items={game.data.aiDisclosure} />
-      </section>
-    )}
-
     <section class="content-section">
       <h2>Screenshots</h2>
       <ScreenshotGallery
@@ -79,6 +71,13 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
         Download Press Kit →
       </a>
     </section>
+
+    {game.data.aiDisclosure && (
+      <section class="content-section">
+        <h2>AI Disclosure</h2>
+        <AIDisclosure title={game.data.title} {...game.data.aiDisclosure} />
+      </section>
+    )}
   </article>
 </BaseLayout>
 
