@@ -28,7 +28,7 @@ storeLinks:
 # releaseDate: YYYY-MM-DD  (fact sheet shows "TBC" while unset)
 steamComingSoon: true
 status: "soon"
-platform: "iOS & Android"
+platform: "iOS, Android & PC"
 newsletter: true
 aiDisclosure:
   items:
