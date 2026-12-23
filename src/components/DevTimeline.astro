@@ -1,15 +1,7 @@
 ---
-interface Phase {
-  label: string;
+interface Span {
   from: string; // YYYY-MM
-  to?: string; // YYYY-MM; omit = still going (runs to the build date)
-  ai?: boolean;
-}
-
-interface Track {
-  name: string;
-  note: string;
-  phases: Phase[];
+  to?: string; // YYYY-MM, exclusive; omit = still going (runs to the build date)
 }
 
 interface Entry {
@@ -21,11 +13,13 @@ interface Entry {
 }
 
 interface Props {
-  tracks: Track[];
+  games: (Span & { name: string; dates: string })[];
+  rows: { name: string; phases: (Span & { ai?: boolean })[] }[];
+  aiNote: string;
   entries: Entry[];
 }
 
-const { tracks, entries } = Astro.props;
+const { games, rows, aiNote, entries } = Astro.props;
 
 const toYear = (ym: string) => {
   const [y, m] = ym.split('-').map(Number);
@@ -33,43 +27,34 @@ const toYear = (ym: string) => {
 };
 const today = new Date();
 const now = today.getUTCFullYear() + (today.getUTCMonth() + 1) / 12;
-const phases = tracks.flatMap((t) => t.phases);
-const first = Math.floor(Math.min(...phases.map((p) => toYear(p.from))));
-const last = Math.ceil(Math.max(...phases.map((p) => (p.to ? toYear(p.to) : now))));
-const years = Array.from({ length: last - first }, (_, i) => first + i);
+const first = Math.min(...games.map((g) => toYear(g.from)));
+const last = Math.max(...games.map((g) => (g.to ? toYear(g.to) : now)));
 const pct = (year: number) => ((year - first) / (last - first)) * 100;
+const place = ({ from, to }: Span) => {
+  const left = pct(toYear(from));
+  return `left: ${left}%; width: calc(${pct(to ? toYear(to) : now) - left}% - 2px)`;
+};
 ---
 
-<div class="dt-chart" style={`--years: ${years.length}`}>
-  <p class="dt-legend">
-    <span><i class="dt-key"></i>Human-made</span>
-    <span><i class="dt-key dt-ai"></i>With AI assistance</span>
-  </p>
-  <div class="dt-plot">
-    {tracks.map((track) => (
-      <div class="dt-track">
-        <p class="dt-label"><strong>{track.name}</strong><span>{track.note}</span></p>
-        <div class="dt-row">
-          {track.phases.map((p) => {
-            const start = pct(toYear(p.from));
-            const end = pct(p.to ? toYear(p.to) : now);
-            return (
-              <span
-                class:list={['dt-bar', p.ai && 'dt-ai']}
-                style={`left: ${start}%; width: calc(${end - start}% - 2px)`}
-                role="img"
-                aria-label={`${track.name}: ${p.label}`}
-                title={p.label}
-              ></span>
-            );
-          })}
-        </div>
-      </div>
+<div class="dt-chart">
+  <div class="dt-games">
+    {games.map((g) => (
+      <p style={place(g)}><strong>{g.name}</strong><span>{g.dates}</span></p>
     ))}
-    <div class="dt-axis" aria-hidden="true">
-      {years.map((y) => <span>{y}</span>)}
-    </div>
   </div>
+  {rows.map((row) => (
+    <div>
+      <p class="dt-name">{row.name}</p>
+      <div class="dt-row">
+        {row.phases.map((p) =>
+          p.ai
+            ? <span class="dt-bar dt-ai" style={place(p)} role="img" aria-label={aiNote} title={aiNote}></span>
+            : <span class="dt-bar" style={place(p)}>100% human</span>
+        )}
+      </div>
+    </div>
+  ))}
+  <p class="dt-note"><i class="dt-key dt-ai"></i>{aiNote}</p>
 </div>
 
 <ol class="dt-entries">
@@ -99,52 +84,44 @@ const pct = (year: number) => ((year - first) / (last - first)) * 100;
 
 <style>
   .dt-chart { max-width: 840px; margin: 0 0 2rem; }
-  .dt-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+  .dt-games { position: relative; height: 4.25rem; }
+  .dt-games p {
+    position: absolute;
+    bottom: 0;
+    margin: 0 !important;
     font-size: var(--df-text-sm) !important;
+    line-height: 1.35 !important;
   }
-  .dt-legend span { display: inline-flex; align-items: center; gap: 0.5rem; }
-  .dt-key { width: 12px; height: 12px; border-radius: 3px; background: var(--df-navy); }
-  .dt-plot {
-    padding-top: 0.5rem;
-    /* one hairline at the start of each year */
-    background: repeating-linear-gradient(
-      to right,
-      var(--df-rule) 0 1px,
-      transparent 1px calc(100% / var(--years))
-    );
-  }
-  .dt-track { margin-bottom: 1.25rem; }
-  .dt-label {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 1rem;
-    max-width: none !important;
-    margin: 0 0 0.35rem !important;
+  .dt-games strong, .dt-games span { display: block; }
+  .dt-name {
     font-size: var(--df-text-sm) !important;
+    margin: 0.75rem 0 0.25rem !important;
   }
-  .dt-label strong, .dt-label span { background: var(--df-surface); padding-right: 0.35rem; }
-  .dt-row { position: relative; height: 20px; }
+  .dt-row { position: relative; height: 32px; }
   .dt-bar {
     position: absolute;
     inset-block: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 0.65rem;
     background: var(--df-navy);
+    color: var(--df-cream);
     border-radius: 4px;
+    font-size: var(--df-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
   }
-  .dt-ai { background: var(--df-teal); }
-  .dt-axis {
-    display: grid;
-    grid-template-columns: repeat(var(--years), minmax(0, 1fr));
-    border-top: 1px solid var(--df-rule);
-    padding-top: 0.35rem;
-    background: var(--df-surface);
-    font-family: var(--df-mono);
-    font-size: var(--df-text-xs);
-    color: var(--df-text-muted);
+  .dt-ai { background: var(--df-teal); padding: 0; }
+  .dt-note {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    max-width: none !important;
+    margin: 0.6rem 0 0 !important;
+    font-size: var(--df-text-sm) !important;
   }
+  .dt-key { width: 12px; height: 12px; border-radius: 3px; }
   .dt-entries { list-style: none; margin: 0; padding: 0; max-width: 840px; }
   .dt-entries li {
     display: grid;
@@ -169,7 +146,6 @@ const pct = (year: number) => ((year - first) / (last - first)) * 100;
   .dt-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
   .dt-entries p:last-child { margin-bottom: 0; }
   @media (max-width: 560px) {
-    .dt-axis span:nth-child(even) { visibility: hidden; }
     .dt-entries li { grid-template-columns: 1fr; }
     .dt-entries .dt-date { margin-bottom: 0.15rem; }
   }

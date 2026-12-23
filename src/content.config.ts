@@ -18,6 +18,8 @@ const games = defineCollection({
     }).optional(),
     // true = storeLinks are placeholders: shown in `astro dev` only, never in production builds
     storeLinksPreview: z.boolean().optional(),
+    // true = show a greyed-out "Coming soon to Steam" badge
+    steamComingSoon: z.boolean().optional(),
     releaseDate: z.date().optional(),
     status: z.enum(['live', 'soon', 'dev', 'archived']).optional(),
     platform: z.string().optional(),
@@ -30,20 +32,25 @@ const games = defineCollection({
         area: z.string(),
         human: z.number().min(0).max(100),
       })),
-      // development history: chart bars (tracks) and the year-by-year list (entries)
+      // development history: chart (games, rows) and the year-by-year list (entries)
       timeline: z.object({
         heading: z.string(),
         intro: z.string(),
-        tracks: z.array(z.object({
+        games: z.array(z.object({
           name: z.string(),
-          note: z.string(),
+          dates: z.string(),
+          from: z.string().regex(/^\d{4}-\d{2}$/),
+          to: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+        })),
+        rows: z.array(z.object({
+          name: z.string(),
           phases: z.array(z.object({
-            label: z.string(),
             from: z.string().regex(/^\d{4}-\d{2}$/),
             to: z.string().regex(/^\d{4}-\d{2}$/).optional(),
             ai: z.boolean().optional(),
           })),
         })),
+        aiNote: z.string(),
         entries: z.array(z.object({
           date: z.string(),
           title: z.string(),

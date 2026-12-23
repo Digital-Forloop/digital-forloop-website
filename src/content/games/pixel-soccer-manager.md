@@ -26,6 +26,7 @@ screenshots:
 storeLinks:
   playStore: "https://play.google.com/store/apps/details?id=com.DigitalForloop.PixelSoccerManager"
 # releaseDate: YYYY-MM-DD  (fact sheet shows "TBC" while unset)
+steamComingSoon: true
 status: "soon"
 platform: "iOS & Android"
 newsletter: true
@@ -40,28 +41,31 @@ aiDisclosure:
   timeline:
     heading: "Human-made roots, since 2015"
     intro: "Pixel Soccer Manager is the successor to Pixel Soccer, a game we started in 2015, years before today's generative AI tools existed."
-    tracks:
+    # "to" is exclusive (2019-01 = end of 2018); omit it for "still going"
+    games:
       - name: "Pixel Soccer"
-        note: "Artwork and coding, 2015 to 2018"
+        dates: "2015–2018"
+        from: "2015-01"
+        to: "2019-01"
+      - name: "Pixel Soccer Manager"
+        dates: "2022–today"
+        from: "2022-01"
+    rows:
+      - name: "Artwork"
         phases:
-          - label: "100% human-made, 2015 to 2018"
-            from: "2015-01"
-            to: "2019-01" # exclusive: runs to the end of 2018
-      - name: "Pixel Soccer Manager: Artwork"
-        note: "100% human"
-        phases:
-          - label: "100% human-made, player artwork created before July 2026"
-            from: "2022-01"
+          - from: "2015-01"
+            to: "2019-01"
+          - from: "2022-01"
             to: "2026-07"
-      - name: "Pixel Soccer Manager: Coding"
-        note: "Some tasks by Claude since July 2026"
+      - name: "Coding"
         phases:
-          - label: "100% human-made, 2022 to June 2026"
-            from: "2022-01"
+          - from: "2015-01"
+            to: "2019-01"
+          - from: "2022-01"
             to: "2026-07"
-          - label: "Some coding tasks done by Claude, from July 2026"
-            from: "2026-07"
+          - from: "2026-07"
             ai: true
+    aiNote: "Human + Claude, from July 2026"
     entries:
       - date: "2015"
         title: "Pixel Soccer begins"

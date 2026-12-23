@@ -20,7 +20,7 @@ const { title, items, timeline } = Astro.props;
   <>
     <h3 class="ai-heading">{timeline.heading}</h3>
     <p>{timeline.intro}</p>
-    <DevTimeline tracks={timeline.tracks} entries={timeline.entries} />
+    <DevTimeline games={timeline.games} rows={timeline.rows} aiNote={timeline.aiNote} entries={timeline.entries} />
   </>
 )}
 
