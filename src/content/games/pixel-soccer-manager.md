@@ -1,7 +1,7 @@
 ---
 title: "Pixel Soccer Manager"
 tagline: "Build your club. Rise through the divisions."
-description: "Pixel Soccer Manager is a mobile football management game where every signing, formation, and half-time call is yours to make. Start at the bottom and fight your way to the top."
+description: "Pixel Soccer Manager is a football management game for mobile and PC where every signing, formation, and half-time call is yours to make. Start at the bottom and fight your way to the top."
 icon: "/games/pixel-soccer-manager/icon.svg"
 hero: "/games/pixel-soccer-manager/match-pitch.png"
 youtubeId: "VAA2L5GBfzA"

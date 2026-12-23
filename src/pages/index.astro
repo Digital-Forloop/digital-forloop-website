@@ -7,7 +7,7 @@ const games = await getCollection('games');
 const statusLabel = { live: 'Live', soon: 'Coming soon', dev: 'In dev', archived: 'Archived' };
 ---
 
-<BaseLayout title="Digital Forloop — Mobile Games">
+<BaseLayout title="Digital Forloop — Mobile &amp; PC Games">
   <section class="games-grid">
     {games.map((game) => (
       <a href={`/games/${game.id}/`} class="game-tile">
