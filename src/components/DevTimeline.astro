@@ -9,7 +9,6 @@ interface Phase {
 interface Track {
   name: string;
   note: string;
-  openEnd?: boolean; // fade the bar out: work carried on past the last dated evidence
   phases: Phase[];
 }
 
@@ -56,7 +55,7 @@ const pct = (year: number) => ((year - first) / (last - first)) * 100;
             const end = pct(p.to ? toYear(p.to) : now);
             return (
               <span
-                class:list={['dt-bar', p.ai && 'dt-ai', track.openEnd && 'dt-open']}
+                class:list={['dt-bar', p.ai && 'dt-ai']}
                 style={`left: ${start}%; width: calc(${end - start}% - 2px)`}
                 role="img"
                 aria-label={`${track.name}: ${p.label}`}
@@ -136,11 +135,6 @@ const pct = (year: number) => ((year - first) / (last - first)) * 100;
     border-radius: 4px;
   }
   .dt-ai { background: var(--df-teal); }
-  .dt-open {
-    border-radius: 4px 0 0 4px;
-    -webkit-mask-image: linear-gradient(to right, #000 65%, transparent);
-    mask-image: linear-gradient(to right, #000 65%, transparent);
-  }
   .dt-axis {
     display: grid;
     grid-template-columns: repeat(var(--years), minmax(0, 1fr));

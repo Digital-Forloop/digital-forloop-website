@@ -40,6 +40,9 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
     <section class="content-section">
       <h2>About</h2>
       <p class="description">{game.data.description}</p>
+      {game.data.aiDisclosure && (
+        <p><a href="#ai-disclosure">Read our AI disclosure</a></p>
+      )}
       <Content />
     </section>
 
@@ -73,7 +76,7 @@ const storeLinks = game.data.storeLinksPreview && import.meta.env.PROD ? undefin
     </section>
 
     {game.data.aiDisclosure && (
-      <section class="content-section">
+      <section class="content-section" id="ai-disclosure">
         <h2>AI Disclosure</h2>
         <AIDisclosure title={game.data.title} {...game.data.aiDisclosure} />
       </section>

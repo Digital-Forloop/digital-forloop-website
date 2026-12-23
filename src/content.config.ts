@@ -37,7 +37,6 @@ const games = defineCollection({
         tracks: z.array(z.object({
           name: z.string(),
           note: z.string(),
-          openEnd: z.boolean().optional(),
           phases: z.array(z.object({
             label: z.string(),
             from: z.string().regex(/^\d{4}-\d{2}$/),

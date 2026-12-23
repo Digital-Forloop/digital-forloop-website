@@ -42,14 +42,19 @@ aiDisclosure:
     intro: "Pixel Soccer Manager is the successor to Pixel Soccer, a game we started in 2015, years before today's generative AI tools existed."
     tracks:
       - name: "Pixel Soccer"
-        note: "From 2015"
-        openEnd: true
+        note: "Artwork and coding, 2015 to 2018"
         phases:
-          - label: "100% human-made, from 2015"
+          - label: "100% human-made, 2015 to 2018"
             from: "2015-01"
-            to: "2017-03"
-      - name: "Pixel Soccer Manager"
-        note: "From 2022, with Claude since July 2026"
+            to: "2019-01" # exclusive: runs to the end of 2018
+      - name: "Pixel Soccer Manager: Artwork"
+        note: "100% human"
+        phases:
+          - label: "100% human-made, player artwork created before July 2026"
+            from: "2022-01"
+            to: "2026-07"
+      - name: "Pixel Soccer Manager: Coding"
+        note: "Some tasks by Claude since July 2026"
         phases:
           - label: "100% human-made, 2022 to June 2026"
             from: "2022-01"
@@ -78,12 +83,15 @@ aiDisclosure:
         links:
           - label: "Watch on YouTube"
             url: "https://www.youtube.com/watch?v=FrVmxNFaSgo"
+      - date: "2018"
+        title: "Pixel Soccer development ends"
+        text: "Development of the original game ended in 2018. It was 100% human-made from start to finish."
       - date: "2022"
         title: "Pixel Soccer Manager begins"
         text: "Development starts with a 100% human team of artists and programmers, contracted through Upwork."
       - date: "July 2026"
         title: "Claude takes on some coding tasks"
-        text: "Some coding tasks, such as development tools and CI/CD, are now done by Claude, Anthropic's AI model. Artwork and UI/UX design remain 100% human."
+        text: "Some coding tasks, such as development tools and CI/CD, are now done by Claude, Anthropic's AI model. The player artwork had already been created by then, and all artwork and UI/UX design is 100% human."
 ---
 
 ## Features
